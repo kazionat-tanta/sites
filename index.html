@@ -59,6 +59,13 @@ h1{font-size:28px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(min-width:960px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="لينكاتي">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 </head>
 <body>
 <header class="top">
@@ -279,6 +286,14 @@ h1{font-size:28px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     empty.style.display=shown?'none':'block';
   });
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .catch(function (error) { console.error('Service worker registration failed:', error); });
+  });
+}
 </script>
 </body>
 </html>
